@@ -1,0 +1,49 @@
+{
+  "name": "@bamzzstudio/minimarket-escrow-agent",
+  "version": "0.1.0",
+  "description": "Deterministic escrow preparation agent helpers for MiniMarket Escrow.",
+  "type": "module",
+  "homepage": "https://github.com/adekunlebamz/minimarket-escrow-sdk/tree/main/packages/agent#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adekunlebamz/minimarket-escrow-sdk.git",
+    "directory": "packages/agent"
+  },
+  "bugs": {
+    "url": "https://github.com/adekunlebamz/minimarket-escrow-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "minimarket",
+    "escrow",
+    "celo",
+    "minipay",
+    "agent"
+  ],
+  "dependencies": {
+    "@bamzzstudio/minimarket-escrow-core": "^0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  }
+}

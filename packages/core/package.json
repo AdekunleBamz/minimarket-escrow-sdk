@@ -1,0 +1,49 @@
+{
+  "name": "@bamzzstudio/minimarket-escrow-core",
+  "version": "0.1.0",
+  "description": "Core Celo constants, amount parsing, and deal hashing for MiniMarket Escrow.",
+  "type": "module",
+  "homepage": "https://github.com/adekunlebamz/minimarket-escrow-sdk/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adekunlebamz/minimarket-escrow-sdk.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/adekunlebamz/minimarket-escrow-sdk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "minimarket",
+    "escrow",
+    "celo",
+    "minipay",
+    "stablecoins"
+  ],
+  "dependencies": {
+    "viem": "^2.48.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  }
+}

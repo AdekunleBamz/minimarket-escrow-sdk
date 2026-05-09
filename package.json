@@ -1,0 +1,56 @@
+{
+  "name": "@bamzzstudio/minimarket-escrow-sdk",
+  "version": "0.1.0",
+  "description": "Umbrella SDK for MiniMarket Escrow deal hashing, Celo stablecoin constants, agent helpers, and contract interaction.",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/contracts",
+    "packages/agent"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "docs",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adekunlebamz/minimarket-escrow-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adekunlebamz/minimarket-escrow-sdk/issues"
+  },
+  "homepage": "https://github.com/adekunlebamz/minimarket-escrow-sdk#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "npm run build:packages && tsc -p tsconfig.json",
+    "build:packages": "npm run build --prefix packages/core && npm run build --prefix packages/contracts && npm run build --prefix packages/agent",
+    "typecheck": "npm run typecheck:packages && tsc -p tsconfig.json --noEmit",
+    "typecheck:packages": "npm run typecheck --prefix packages/core && npm run typecheck --prefix packages/contracts && npm run typecheck --prefix packages/agent",
+    "clean": "rm -rf dist packages/*/dist",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@bamzzstudio/minimarket-escrow-agent": "^0.1.0",
+    "@bamzzstudio/minimarket-escrow-contracts": "^0.1.0",
+    "@bamzzstudio/minimarket-escrow-core": "^0.1.0",
+    "viem": "^2.48.11"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
